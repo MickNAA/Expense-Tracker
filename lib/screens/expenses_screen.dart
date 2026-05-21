@@ -6,9 +6,6 @@ import '../widgets/expense_item.dart';
 import '../widgets/expense_chart.dart';
 import '../widgets/new_expense.dart';
 
-// This screen is the "brain" of the app. It owns the list of expenses
-// (the single source of truth), loads/saves them, and passes data down
-// to the chart, the list, and the form.
 class ExpensesScreen extends StatefulWidget {
   const ExpensesScreen({super.key});
 
@@ -20,16 +17,12 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
   List<Expense> _expenses = [];
   bool _isLoading = true;
 
-  // initState runs once when the screen is first created. It is the
-  // right place to kick off loading saved data.
   @override
   void initState() {
     super.initState();
     _loadExpenses();
   }
 
-  // Loads the saved expenses from device storage. shared_preferences
-  // stores small key-value data. We save the list as a JSON string.
   Future<void> _loadExpenses() async {
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString('expenses');
@@ -42,7 +35,6 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
     });
   }
 
-  // Saves the current list back to device storage as JSON.
   Future<void> _saveExpenses() async {
     final prefs = await SharedPreferences.getInstance();
     final encoded = jsonEncode(_expenses.map((e) => e.toJson()).toList());
@@ -63,7 +55,6 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
     _saveExpenses();
   }
 
-  // Opens the add-expense form in a bottom sheet.
   void _openAddExpenseForm() {
     showModalBottomSheet(
       context: context,
@@ -78,8 +69,6 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // We decide what to show based on state: a spinner while loading,
-    // an empty message if there is no data, or the full content.
     Widget mainContent;
 
     if (_isLoading) {
@@ -97,8 +86,6 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         children: [
           ExpenseChart(expenses: _expenses),
           Expanded(
-            // ListView.builder is efficient: it only builds the rows
-            // currently visible, not all of them at once.
             child: ListView.builder(
               itemCount: _expenses.length,
               itemBuilder: (ctx, index) => ExpenseItem(
