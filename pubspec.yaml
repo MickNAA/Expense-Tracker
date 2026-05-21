@@ -1,0 +1,25 @@
+name: expense_tracker
+description: A simple expense tracker app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  # intl: formats dates and numbers nicely (e.g. "May 18, 2026").
+  intl: ^0.19.0
+  # shared_preferences: stores small data on the device so expenses
+  # survive app restarts.
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
